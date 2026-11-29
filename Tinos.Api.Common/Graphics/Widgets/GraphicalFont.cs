@@ -6,7 +6,7 @@ using System.IO;
 
 namespace Tinos.Api.Common.Graphics.Widgets;
 
-/// <summary>Shared custom font used by graphical text throughout Tinos3.</summary>
+/// <summary>Shared font helpers used by graphical widgets.</summary>
 public static class GraphicalFont
 {
     /// <summary>The default size used when drawing text with this font.</summary>
@@ -40,7 +40,7 @@ public static class GraphicalFont
         }
     }
 
-    /// <summary>Draws non-empty text using the shared font at its default size.</summary>
+    /// <summary>Draws non-empty text using Cosmos's built-in screen font.</summary>
     /// <param name="canvas">The canvas on which to draw the text.</param>
     /// <param name="text">The text to draw.</param>
     /// <param name="color">The text color.</param>
@@ -50,7 +50,7 @@ public static class GraphicalFont
     {
         if (!string.IsNullOrEmpty(text))
         {
-            canvas.DrawString(text, Font, DefaultSize, color, x, y);
+            canvas.DrawString(text, PCScreenFont.DefaultFont, color, x, y);
         }
     }
 
