@@ -56,3 +56,12 @@ Open your project's `.csproj` file and add the following inside an `<ItemGroup>`
 ```xml
 <ProjectReference Include="path/to/Tinos.Api.Common.csproj" />
 ```
+
+
+## Graphics widgets
+
+Widgets implement `IWidget` for drawing and the existing position and size properties.
+The built-in `ButtonWidget`, `Label`, and `TextBox` also implement `IBoundedWidget`,
+which exposes those values together through `WidgetBounds`. Interactive widgets expose
+input handling through optional `IWidgetMouseInputHandler` and `IWidgetKeyInputHandler`
+interfaces, so callers can route input without depending on a specific widget type.
