@@ -25,6 +25,7 @@ namespace Tinos.Api.Examples.Graphics.Graphics
         };
 
         private readonly ButtonWidget _button;
+        private readonly WidgetContainer _container;
 
         public ExampleWindowContent()
         {
@@ -37,13 +38,22 @@ namespace Tinos.Api.Examples.Graphics.Graphics
                 Text = "Submit",
                 OnClick = () => _status.Text = $"Hello, {_nameInput.Text}!"
             };
+
+            _container = new WidgetContainer
+            {
+                X = 0,
+                Y = 30,
+                Width = 220,
+                Height = 150
+            };
+            _container.Add(_status);
+            _container.Add(_nameInput);
+            _container.Add(_button);
         }
 
         public void DrawContent(Canvas canvas)
         {
-            _status.Draw(canvas);
-            _nameInput.Draw(canvas);
-            _button.Draw(canvas);
+            _container.Draw(canvas);
         }
 
         public void HandleInput(int mouseX, int mouseY, bool leftButtonDown)

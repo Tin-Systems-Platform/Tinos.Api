@@ -65,3 +65,42 @@ The built-in `ButtonWidget`, `Label`, and `TextBox` also implement `IBoundedWidg
 which exposes those values together through `WidgetBounds`. Interactive widgets expose
 input handling through optional `IWidgetMouseInputHandler` and `IWidgetKeyInputHandler`
 interfaces, so callers can route input without depending on a specific widget type.
+
+## Composing widgets
+
+Use `WidgetContainer` to group widgets and route their mouse and keyboard input.
+The container exposes child management through `Add`, `Remove`, and `Clear`, and
+applies anchor-based layout behavior when a parent is resized.
+
+```csharp
+var panel = new WidgetContainer
+{
+    X = 10,
+    Y = 40,
+    Width = 200,
+    Height = 120
+};
+
+var submit = new ButtonWidget
+{
+    X = 10,
+    Y = 10,
+    Width = 100,
+    Height = 30,
+    Text = "Submit"
+};
+
+panel.Add(submit);
+```
+
+Use `ScrollableWidgetContainer` when child content can exceed the available viewport.
+It exposes `ScrollOffset`, `ContentHeight`, and `ClampScrollOffset()` for vertical
+scrolling.
+
+Windows can preserve existing `IWindowContent` implementations while also managing
+widgets directly:
+
+```csharp
+var window = new Window(50, 50, 320, 240, "Example");
+window.AddWidget(panel);
+```

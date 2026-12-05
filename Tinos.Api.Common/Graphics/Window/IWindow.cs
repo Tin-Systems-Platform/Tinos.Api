@@ -42,6 +42,6 @@ namespace Tinos.Api.Common.Graphics.Windows
         /// <summary>
         /// The window content.
         /// </summary>
-        IWindowContent Content { get; set; }
+        IWindowContent? Content { get; set; }
     }
 }
