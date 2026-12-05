@@ -6,7 +6,7 @@ using Tinos.Api.Common.Interfaces;
 namespace Tinos.Api.Common.Graphics.Widgets
 {
     /// <summary>Displays text at a fixed position on a canvas.</summary>
-    public class Label : IWidget
+    public class Label : IBoundedWidget
     {
         /// <summary>Gets or sets the horizontal position of the label.</summary>
         public int X { get; set; }
@@ -24,6 +24,9 @@ namespace Tinos.Api.Common.Graphics.Widgets
         /// <inheritdoc/>
         /// </summary>
         public int Height { get; set; }
+
+        /// <summary>Gets the label's position and size on its parent canvas.</summary>
+        public WidgetBounds Bounds => new(X, Y, Width, Height);
 
         /// <summary>Draws the label using the shared default font and black text.</summary>
         /// <param name="canvas">The canvas on which to draw the label.</param>

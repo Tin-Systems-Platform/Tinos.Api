@@ -7,7 +7,7 @@ using Tinos.Api.Common.Interfaces;
 namespace Tinos.Api.Common.Graphics.Widgets;
 
 /// <summary>A rectangular button that tracks pointer hover and press state. Extends the IWidget interface.</summary>
-public class ButtonWidget : IWidget
+public class ButtonWidget : IBoundedWidget, IWidgetMouseInputHandler
 {
     /// <summary>Gets or sets the button's horizontal position on its canvas.</summary>
     public int X { get; set; }
@@ -17,6 +17,8 @@ public class ButtonWidget : IWidget
     public int Width { get; set; }
     /// <summary>Gets or sets the button height in pixels.</summary>
     public int Height { get; set; }
+    /// <summary>Gets the button's position and size on its parent canvas.</summary>
+    public WidgetBounds Bounds => new(X, Y, Width, Height);
     /// <summary>Gets or sets the text displayed on the button.</summary>
     public string Text { get; set; }
     /// <summary>Gets or sets the action invoked when the button is clicked.</summary>

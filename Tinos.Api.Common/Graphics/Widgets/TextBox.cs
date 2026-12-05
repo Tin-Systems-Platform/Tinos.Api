@@ -6,7 +6,7 @@ using Tinos.Api.Common.Interfaces;
 namespace Tinos.Api.Common.Graphics.Widgets
 {
     /// <summary>A single-line text input control that accepts keyboard input while focused.</summary>
-    public class TextBox : IWidget
+    public class TextBox : IBoundedWidget, IWidgetMouseInputHandler, IWidgetKeyInputHandler
     {
         private const int HorizontalPadding = 5;
         private const int GlyphWidth = 10;
@@ -23,6 +23,9 @@ namespace Tinos.Api.Common.Graphics.Widgets
 
         /// <summary>Gets or sets the height of the text box in pixels.</summary>
         public int Height { get; set; }
+
+        /// <summary>Gets the text box's position and size on its parent canvas.</summary>
+        public WidgetBounds Bounds => new(X, Y, Width, Height);
 
         /// <summary>Gets whether the text box currently receives keyboard input.</summary>
         public bool IsFocused { get; private set; }
