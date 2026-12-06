@@ -8,8 +8,13 @@ using ApiHttpResponse = Tinos.Api.Networking.Core.Http.HttpResponse;
 namespace Tinos.Api.Networking.Http.Client;
 
 /// <summary>
-/// Sends HTTP requests using the Cosmos.Network.Http client.
+/// Sends HTTP and HTTPS requests using the Cosmos.Network.Http client.
 /// </summary>
+/// <remarks>
+/// HTTPS requests use Cosmos.Network.Http's certificate verification and TLS implementation.
+/// Configure the inherited <c>HttpsAuthentCert</c>, <c>SslProtocols</c>, or
+/// <c>SslVerification</c> properties when needed.
+/// </remarks>
 public class HttpClient : Cosmos.Network.Http.HttpClient, IHttpClient
 {
     private static readonly string[] ResponseHeaderNames =
@@ -30,7 +35,7 @@ public class HttpClient : Cosmos.Network.Http.HttpClient, IHttpClient
     /// <summary>
     /// Sends a request represented by the Tinos.Api networking request model.
     /// </summary>
-    /// <param name="request">The request to send.</param>
+    /// <param name="request">The HTTP or HTTPS request to send.</param>
     /// <returns>The response received from the server.</returns>
     public ApiHttpResponse SendRequest(ApiHttpRequest request)
     {

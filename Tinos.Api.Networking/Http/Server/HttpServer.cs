@@ -1,3 +1,4 @@
+using System.Security.Authentication;
 using Cosmos.Network.Http;
 using Tinos.Api.Networking.Core.Http;
 using Tinos.Api.Networking.Interfaces;
@@ -19,6 +20,21 @@ namespace Tinos.Api.Networking.Http.Server
         public int Port { get; set; }
 
         /// <summary>
+        /// Gets or sets the protocol scheme used by the server. Supported values are "http" and "https".
+        /// </summary>
+        public string Scheme { get; set; } = "http";
+
+        /// <summary>
+        /// Gets or sets the certificate and private key used by an HTTPS server.
+        /// </summary>
+        public X509Certificate2? HttpsCert { get; set; }
+
+        /// <summary>
+        /// Gets or sets the TLS protocols offered by an HTTPS server.
+        /// </summary>
+        public SslProtocols SslProtocols { get; set; } = System.Security.Authentication.SslProtocols.None;
+
+        /// <summary>
         /// <inheritdoc/>
         /// </summary>
         public HttpServer(int port)
@@ -27,11 +43,38 @@ namespace Tinos.Api.Networking.Http.Server
         }
 
         /// <summary>
+        /// Creates a server that listens on the specified port and protocol scheme.
+        /// </summary>
+        /// <param name="port">The port on which the server listens.</param>
+        /// <param name="scheme">The protocol scheme: "http" or "https".</param>
+        public HttpServer(int port, string scheme) : this(port)
+        {
+            Scheme = scheme;
+        }
+
+        /// <summary>
         /// <inheritdoc/>
         /// </summary>
         public void Start()
         {
-            _listener = new HttpListener("http", Port);
+            var scheme = Scheme?.ToLowerInvariant();
+            if (scheme is not "http" and not "https")
+            {
+                throw new NotSupportedException("Only HTTP and HTTPS server schemes are supported.");
+            }
+
+            var listener = new HttpListener(scheme, Port)
+            {
+                SslProtocols = SslProtocols
+            };
+
+            if (scheme == "https")
+            {
+                listener.HttpsCert = HttpsCert
+                    ?? throw new InvalidOperationException("An HTTPS server requires a certificate with its private key.");
+            }
+
+            _listener = listener;
             _listener.Start();
 
             while (_listener.IsListening)

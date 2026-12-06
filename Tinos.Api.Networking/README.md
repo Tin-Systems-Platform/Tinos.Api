@@ -32,3 +32,42 @@ using CosmosHttpResponseMessage response = client.Post(
     new CosmosStringContent("{\"name\":\"cosmos\"}", Encoding.UTF8, "application/json"));
 Console.WriteLine((int)response.StatusCode + " " + response.Content.ReadAsString());
 ```
+
+HTTPS connections verify the server certificate against Cosmos.Network.Http's embedded Mozilla roots by default. The inherited `HttpsAuthentCert` property lets a client trust a specific CA, and `SslProtocols` can select TLS versions:
+
+```csharp
+using System.Security.Authentication;
+using CosmosX509Certificate = Cosmos.Network.Http.X509Certificate;
+using TinosHttpClient = Tinos.Api.Networking.Http.Client.HttpClient;
+
+using TinosHttpClient client = new()
+{
+    HttpsAuthentCert = new CosmosX509Certificate(caPem),
+    SslProtocols = SslProtocols.None
+};
+```
+
+`SslProtocols.None` enables TLS 1.3 and 1.2. The package's `CertificateManager.AddCaCertificateBundle(...)` can replace the default roots for clients without a per-client CA certificate. Avoid `SslVerification.NoVerification` unless certificate verification is intentionally being disabled.
+
+## HTTP server
+
+The server remains HTTP by default. To serve HTTPS, provide a certificate with its private key (PEM or DER) and select the HTTPS scheme:
+
+```csharp
+using System.Security.Authentication;
+using CosmosX509Certificate2 = Cosmos.Network.Http.X509Certificate2;
+using Tinos.Api.Networking.Http.Server;
+
+var server = new HttpServer(443, "https")
+{
+    HttpsCert = new CosmosX509Certificate2(certificatePem, privateKeyPem, null),
+    SslProtocols = SslProtocols.None
+};
+server.RequestHandler = (request, response) =>
+{
+    response.Body = "Hello over HTTPS";
+};
+server.Start();
+```
+
+The `HttpsCert` and TLS protocol options can also be set after creating `HttpServer(port)`. `Start()` rejects unsupported schemes and HTTPS configurations without a certificate.
