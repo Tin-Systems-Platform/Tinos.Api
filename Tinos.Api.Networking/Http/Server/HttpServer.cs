@@ -137,7 +137,7 @@ namespace Tinos.Api.Networking.Http.Server
                     request.Headers[key] = source.Headers[key];
             }
 
-            
+
             request.Body = source.InputStream != null ? new StreamReader(source.InputStream).ReadToEnd() : string.Empty;
 
             return request;
