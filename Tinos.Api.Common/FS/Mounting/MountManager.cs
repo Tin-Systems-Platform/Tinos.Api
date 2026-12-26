@@ -36,16 +36,23 @@ namespace Tinos.Api.Common.FS.Mounting
             }
             var partition = partitions[partitionIndex];
 
+            MountStatus? mounted = null;
+
             if (VfsManager.TryMount(name, partition, flags, mountPoint, out VfsMount? mount))
             {
+                mounted = MountStatus.Mounted;
+
                 Console.WriteLine($"Successfully mounted partition {partitionIndex} of disk {diskIndex} to {mountPoint}.");
             }
             else
             {
                 Console.WriteLine($"Failed to mount partition {partitionIndex} of disk {diskIndex} to {mountPoint}.");
+                return;
             }
 
-            Console.WriteLine($"Mounting partition {partitionIndex} of disk {diskIndex} to {mountPoint}.");
+            Console.WriteLine("Mount status was changed, operation successful.");
+
+            Console.WriteLine($"Mount Status: {mounted}");
         }
 
         /// <summary>
@@ -54,8 +61,11 @@ namespace Tinos.Api.Common.FS.Mounting
         /// <param name="mountPoint">where partition is mounted</param>
         public static void UnmountPartition(string mountPoint)
         {
+            MountStatus? mounted = null;
             if (VfsManager.TryUnmount(mountPoint))
             {
+                mounted = MountStatus.Unmounted;
+
                 Console.WriteLine($"Successfully unmounted partition from {mountPoint}.");
             }
             else
@@ -77,6 +87,27 @@ namespace Tinos.Api.Common.FS.Mounting
             }
         }
 
-
+        /// <summary>
+        /// Mounts a partition with default flags (MountFlags.None) to a specified mount point with the provided name.
+        /// </summary>
+        /// <param name="diskIndex">Index of the disk containing the partition to mount.</param>
+        /// <param name="partitionIndex">Index of the partition to mount.</param>
+        /// <param name="mountPoint">The mount point where the partition will be mounted.</param>
+        /// <param name="name">The name of the partition.</param>
+        public static void MountPartitionWithDefaultFlags(int diskIndex, int partitionIndex, string mountPoint, string name)
+        {
+            MountPartition(diskIndex, partitionIndex, mountPoint, name, MountFlags.None);
+        }
+        /// <summary>
+        /// Mount a partition as read-only.
+        /// </summary>
+        /// <param name="diskIndex">Index of the disk containing the partition to mount.</param>
+        /// <param name="partitionIndex">Index of the partition to mount.</param>
+        /// <param name="mountPoint">The mount point where the partition will be mounted.</param>
+        /// <param name="name">The name of the partition.</param>
+        public static void MountPartitionWithReadOnlyFlag(int diskIndex, int partitionIndex, string mountPoint, string name)
+        {
+            MountPartition(diskIndex, partitionIndex, mountPoint, name, MountFlags.ReadOnly);
+        }
     }
 }
